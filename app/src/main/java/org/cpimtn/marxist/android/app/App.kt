@@ -1,7 +1,5 @@
 package org.cpimtn.marxist.android.app
 
-import android.content.Context
-import android.content.Intent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -16,7 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.jskaleel.epub.reader.ReaderActivityContract
+import com.jskaleel.epub.EpubReader
 import org.cpimtn.marxist.android.domain.model.HelpTopic
 import org.cpimtn.marxist.android.feature.feeddetails.ArticleDetailRoute
 import org.cpimtn.marxist.android.feature.welcome.WelcomeScreen
@@ -73,8 +71,8 @@ fun App(
         composable(Route.Main.name) {
             val openBookViewModel: OpenBookViewModel = hiltViewModel()
             LaunchedEffect(Unit) {
-                openBookViewModel.readerReady.collect { readerId ->
-                    context.launchReaderActivity(readerId)
+                openBookViewModel.readerReady.collect { config ->
+                    EpubReader.open(context, config)
                 }
             }
 
@@ -158,15 +156,4 @@ private fun TopLevelDestination.toHelpTopic(): HelpTopic = when (this) {
     TopLevelDestination.SEARCH -> HelpTopic.SEARCH
     TopLevelDestination.SAVED -> HelpTopic.SAVED
     TopLevelDestination.SETTINGS -> HelpTopic.SETTINGS
-}
-
-fun Context.launchReaderActivity(readerId: Long) {
-    val intent = ReaderActivityContract().createIntent(
-        context = this,
-        input = ReaderActivityContract.Arguments(
-            bookId = readerId
-        )
-    )
-    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    this.startActivity(intent)
 }

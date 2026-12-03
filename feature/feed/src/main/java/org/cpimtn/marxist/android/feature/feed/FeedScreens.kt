@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import org.cpimtn.marxist.android.domain.model.FeedItem
 import org.cpimtn.marxist.android.ui.common.ArticleListItem
 import org.cpimtn.marxist.android.ui.common.ArticleSkeleton
-import org.cpimtn.marxist.android.ui.common.StatusMessage
 import org.cpimtn.marxist.android.ui.theme.MarxistReaderTheme
 
 @Composable

@@ -13,6 +13,7 @@ plugins {
 android {
     namespace = "org.cpimtn.marxist.android"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.compileSdkMinor.get().toInt()
 
     defaultConfig {
         applicationId = "org.cpimtn.marxist.android"
@@ -92,7 +93,7 @@ dependencies {
     implementation(project(":feature:settings"))
     implementation(project(":feature:welcome"))
     implementation(project(":feature:feeddetails"))
-    implementation(project(":reader"))
+    implementation(libs.epub.reader)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

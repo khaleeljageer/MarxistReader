@@ -87,14 +87,3 @@ fun Context.getDownloadDir(): File {
         if (!exists()) mkdirs()
     }
 }
-
-//fun Context.launchReaderActivity(readerId: Long) {
-//    val intent = ReaderActivityContract().createIntent(
-//        context = this,
-//        input = ReaderActivityContract.Arguments(
-//            bookId = readerId
-//        )
-//    )
-//    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-//    this.startActivity(intent)
-//}

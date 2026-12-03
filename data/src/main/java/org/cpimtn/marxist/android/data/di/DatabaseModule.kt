@@ -11,7 +11,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import org.cpimtn.marxist.android.data.source.local.database.AppDatabase
 import org.cpimtn.marxist.android.data.source.local.database.dao.BookDao
-import org.cpimtn.marxist.android.data.source.local.database.dao.BookReaderLinkDao
 import org.cpimtn.marxist.android.data.source.local.database.dao.CategoryDao
 import org.cpimtn.marxist.android.data.source.local.database.dao.PostDao
 import org.cpimtn.marxist.android.data.source.local.database.dao.SavedPostDao
@@ -62,6 +61,16 @@ private val MIGRATION_5_6 = object : Migration(5, 6) {
     }
 }
 
+/**
+ * Drops the catalog-id → reader-id mapping kept for the old built-in reader. The epub reader
+ * library now stores books under their catalog id, so the mapping isn't needed.
+ */
+private val MIGRATION_6_7 = object : Migration(6, 7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("DROP TABLE IF EXISTS book_reader_links")
+    }
+}
+
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
@@ -73,7 +82,7 @@ object DatabaseModule {
             context,
             AppDatabase::class.java,
             "marxist-reader-db"
-        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_4_5, MIGRATION_5_6).build()
+        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7).build()
     }
 
     @Provides
@@ -93,8 +102,4 @@ object DatabaseModule {
 
     @Provides
     fun provideBookDao(appDatabase: AppDatabase): BookDao = appDatabase.bookDao()
-
-    @Provides
-    fun provideBookReaderLinkDao(appDatabase: AppDatabase): BookReaderLinkDao =
-        appDatabase.bookReaderLinkDao()
 }

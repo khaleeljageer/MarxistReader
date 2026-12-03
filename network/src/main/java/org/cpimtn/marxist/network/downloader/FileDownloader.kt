@@ -11,7 +11,6 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.cpimtn.marxist.network.utils.DownloadResult
 import java.io.File
-import java.io.IOException
 import java.net.URL
 import javax.inject.Inject
 

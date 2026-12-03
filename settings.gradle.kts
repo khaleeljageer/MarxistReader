@@ -19,6 +19,10 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // The EPUB reader library (com.jskaleel.epub:reader) is published to mavenLocal() from the SampleEpub project.
+        mavenLocal {
+            content { includeGroup("com.jskaleel.epub") }
+        }
         google()
         mavenCentral()
     }
@@ -41,4 +45,3 @@ include(":feature:welcome")
 include(":data")
 include(":domain")
 include(":use-cases")
-include(":reader")

@@ -19,7 +19,6 @@ import org.cpimtn.marxist.android.domain.usecase.ClearRecentSearchesUseCase
 import org.cpimtn.marxist.android.domain.usecase.DeleteBookDownloadUseCase
 import org.cpimtn.marxist.android.domain.usecase.DownloadBookUseCase
 import org.cpimtn.marxist.android.domain.usecase.GetBookFilePathUseCase
-import org.cpimtn.marxist.android.domain.usecase.GetBookReaderIdUseCase
 import org.cpimtn.marxist.android.domain.usecase.GetBooksFlowUseCase
 import org.cpimtn.marxist.android.domain.usecase.GetCategoriesFlowUseCase
 import org.cpimtn.marxist.android.domain.usecase.GetCategoriesWithCountFlowUseCase
@@ -44,7 +43,6 @@ import org.cpimtn.marxist.android.domain.usecase.GetWelcomeCompletedUseCase
 import org.cpimtn.marxist.android.domain.usecase.MarkHelpSeenUseCase
 import org.cpimtn.marxist.android.domain.usecase.MarkReviewPromptShownUseCase
 import org.cpimtn.marxist.android.domain.usecase.RecordArticleReadUseCase
-import org.cpimtn.marxist.android.domain.usecase.SaveBookReaderIdUseCase
 import org.cpimtn.marxist.android.domain.usecase.SavePostUseCase
 import org.cpimtn.marxist.android.domain.usecase.SetFontSizeUseCase
 import org.cpimtn.marxist.android.domain.usecase.SetHelpIconVisibleUseCase
@@ -292,16 +290,6 @@ object UseCaseModule {
     @Singleton
     fun provideGetBookFilePathUseCase(bookRepository: BookRepository): GetBookFilePathUseCase =
         GetBookFilePathUseCase(bookRepository)
-
-    @Provides
-    @Singleton
-    fun provideGetBookReaderIdUseCase(bookRepository: BookRepository): GetBookReaderIdUseCase =
-        GetBookReaderIdUseCase(bookRepository)
-
-    @Provides
-    @Singleton
-    fun provideSaveBookReaderIdUseCase(bookRepository: BookRepository): SaveBookReaderIdUseCase =
-        SaveBookReaderIdUseCase(bookRepository)
 
     @Provides
     @Singleton

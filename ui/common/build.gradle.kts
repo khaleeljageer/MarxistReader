@@ -8,6 +8,7 @@ plugins {
 android {
     namespace = "org.cpimtn.marxist.android.ui.common"
     compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.compileSdkMinor.get().toInt()
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
